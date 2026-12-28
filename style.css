@@ -599,3 +599,36 @@ main { position: relative; z-index: 1; height: 100%; }
   .constellation { min-height: 57vh; }
   .moon { margin-bottom: 36px; }
 }
+
+
+/* A quiet, thumb-sized sound control, shown only after the gate opens. */
+.music-toggle {
+  position: fixed;
+  inset-block-start: max(14px, env(safe-area-inset-top));
+  inset-inline-start: max(14px, env(safe-area-inset-right));
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(242, 214, 168, .48);
+  border-radius: 50%;
+  color: var(--champagne);
+  background: rgba(21, 10, 26, .56);
+  box-shadow: 0 6px 22px rgba(10, 4, 14, .24);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.music-toggle[hidden] { display: none !important; }
+.music-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.music-toggle svg path:first-child { fill: currentColor; stroke: none; }
+.music-toggle:active { transform: scale(.94); }
+.music-toggle:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+.music-toggle:hover { background: rgba(21, 10, 26, .78); border-color: rgba(242, 214, 168, .82); }
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle { transition-duration: .01ms; }
+}

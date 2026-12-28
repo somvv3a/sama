@@ -247,3 +247,115 @@ makeAmbient();
 playIntro();
 initGate();
 initButtons();
+
+
+/* Locally generated ambient music. Starts only after the valid password. */
+(() => {
+  const music = new Audio(new URL("music.ogg", document.baseURI).href);
+  music.loop = true;
+  music.preload = "none";
+  music.volume = 0;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "music-toggle";
+  button.hidden = true;
+  button.setAttribute("aria-label", "كتم الموسيقى");
+  button.setAttribute("aria-pressed", "false");
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="music-wave" d="M16 9a5 5 0 0 1 0 6m2.5-8.5a8.5 8.5 0 0 1 0 11"/></svg>';
+  document.body.appendChild(button);
+
+  const targetGain = 0.35;
+  let context = null;
+  let gainNode = null;
+  let started = false;
+  let muted = false;
+
+  const setIcon = () => {
+    if (!started || music.paused) {
+      button.setAttribute("aria-label", "تشغيل الموسيقى");
+      button.setAttribute("aria-pressed", "false");
+      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+      return;
+    }
+    button.setAttribute("aria-label", muted ? "تشغيل الموسيقى" : "كتم الموسيقى");
+    button.setAttribute("aria-pressed", String(muted));
+    button.innerHTML = muted
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 5 6m0-6-5 6"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="music-wave" d="M16 9a5 5 0 0 1 0 6m2.5-8.5a8.5 8.5 0 0 1 0 11"/></svg>';
+  };
+
+  const ramp = (value, seconds) => {
+    if (gainNode && context) {
+      const now = context.currentTime;
+      gainNode.gain.cancelScheduledValues(now);
+      gainNode.gain.setValueAtTime(gainNode.gain.value, now);
+      gainNode.gain.linearRampToValueAtTime(value, now + seconds);
+      return;
+    }
+    const from = music.volume;
+    const began = performance.now();
+    const step = (now) => {
+      const progress = Math.min(1, (now - began) / (seconds * 1000));
+      music.volume = from + (value - from) * progress;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const setupAudio = () => {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    try {
+      context = new AudioContextClass();
+      const source = context.createMediaElementSource(music);
+      gainNode = context.createGain();
+      gainNode.gain.setValueAtTime(0, context.currentTime);
+      source.connect(gainNode);
+      gainNode.connect(context.destination);
+      music.volume = 1;
+    } catch (_) {
+      context = null;
+      gainNode = null;
+    }
+  };
+
+  const startMusic = async () => {
+    button.hidden = false;
+    muted = false;
+    if (!context && !gainNode) setupAudio();
+    try {
+      const playback = music.play();
+      const resumed = context ? context.resume() : Promise.resolve();
+      await Promise.all([playback, resumed]);
+      started = true;
+      setIcon();
+      ramp(targetGain, 3.8);
+    } catch (_) {
+      started = false;
+      setIcon();
+    }
+  };
+
+  button.addEventListener("click", () => {
+    if (!started || music.paused) {
+      startMusic();
+      return;
+    }
+    muted = !muted;
+    setIcon();
+    ramp(muted ? 0 : targetGain, 0.18);
+  });
+  music.addEventListener("play", setIcon);
+  music.addEventListener("error", () => {
+    started = false;
+    setIcon();
+  });
+
+  const originalBuildField = buildField;
+  buildField = function () {
+    const result = originalBuildField.apply(this, arguments);
+    startMusic();
+    return result;
+  };
+})();
