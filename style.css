@@ -388,9 +388,8 @@ main { position: relative; z-index: 1; height: 100%; }
   stroke-width: 9;
   stroke-linecap: round;
   stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
   transition: stroke-dashoffset 2.1s cubic-bezier(.42, 0, .22, 1);
 }
 .lines.draw .heart-glow { stroke-dashoffset: 0; }
@@ -401,9 +400,8 @@ main { position: relative; z-index: 1; height: 100%; }
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
   transition: stroke-dashoffset 2.1s cubic-bezier(.42, 0, .22, 1);
 }
 .lines.draw .heart-line { stroke-dashoffset: 0; }
