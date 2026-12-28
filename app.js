@@ -56,6 +56,10 @@ const finale = $("finale");
 const counterEl = $("count");
 
 let foundCount = 0;
+
+/* أرقام عربية */
+const AR = "٠١٢٣٤٥٦٧٨٩";
+const toAr = (n) => String(n).replace(/\d/g, (d) => AR[+d]);
 let built = false;
 let finished = false;
 let wrongTries = 0;
@@ -134,6 +138,7 @@ function buildField() {
     btn.style.top = spot.y + "%";
     btn.style.setProperty("--dur", (3.8 + Math.random() * 2.6).toFixed(2) + "s");
     btn.style.setProperty("--delay", (Math.random() * 2.4).toFixed(2) + "s");
+    btn.style.setProperty("--size", (26 + Math.round(Math.random() * 12)) + "px");
     btn.setAttribute("aria-label", "نجمة " + (i + 1));
     btn.innerHTML = STAR_SVG;
     btn.addEventListener("click", () => tapStar(btn, i));
@@ -151,7 +156,7 @@ function tapStar(btn, i) {
   setTimeout(() => spark.remove(), 800);
 
   foundCount++;
-  counterEl.textContent = foundCount;
+  counterEl.textContent = toAr(foundCount);
 
   reveal.classList.remove("fade", "gone");
   reveal.textContent = STAR_LINES[i];
@@ -197,6 +202,7 @@ function startFinale() {
   heartLine.style.strokeDasharray = len;
   heartLine.style.strokeDashoffset = len;
 
+  constellation.classList.add("glow");
   setTimeout(() => lines.classList.add("draw"), 900);
 
   setTimeout(() => {
