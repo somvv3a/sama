@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=5" />
+<link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -86,6 +86,13 @@
 
     <div class="constellation" id="constellation">
       <svg class="lines" id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="heartTint" cx="50%" cy="40%" r="64%">
+            <stop offset="0%" stop-color="#ffb8cc" stop-opacity=".3" />
+            <stop offset="70%" stop-color="#ffb8cc" stop-opacity=".1" />
+            <stop offset="100%" stop-color="#ffb8cc" stop-opacity=".02" />
+          </radialGradient>
+        </defs>
         <path class="heart-fill" id="heartFill" d="" />
         <path class="heart-glow" id="heartGlow" d="" />
         <path class="heart-line" id="heartLine" d="" />
@@ -107,6 +114,6 @@
   </section>
 </main>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

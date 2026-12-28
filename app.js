@@ -178,15 +178,16 @@ function startFinale() {
   /* القلب بيقعد في النص العلوي، عشان الكلام تحت يبان معاه */
   const S = Math.min(box.width * 0.42, box.height * 0.3);
   const cy = box.height * 0.4;
-  const px = (p) => 50 + ((p.x * S) / box.width) * 100;
-  const py = (p) => ((cy + p.y * S) / box.height) * 100;
+  const px = (p) => box.width / 2 + p.x * S;
+  const py = (p) => cy + p.y * S;
+  lines.setAttribute("viewBox", "0 0 " + box.width.toFixed(1) + " " + box.height.toFixed(1));
 
   const stars = [...constellation.querySelectorAll(".star")];
   stars.forEach((star, i) => {
     const p = heartPt(HEART_T[i]);
     star.style.transitionDelay = (i * 0.05).toFixed(3) + "s";
-    star.style.left = px(p).toFixed(3) + "%";
-    star.style.top = py(p).toFixed(3) + "%";
+    star.style.left = ((px(p) / box.width) * 100).toFixed(3) + "%";
+    star.style.top = ((py(p) / box.height) * 100).toFixed(3) + "%";
     star.style.transform = "translate(-50%, -50%) scale(.8)";
   });
 

@@ -378,7 +378,7 @@ main { position: relative; z-index: 1; height: 100%; }
 }
 
 .heart-fill {
-  fill: rgba(255, 176, 196, .13);
+  fill: url(#heartTint);
   opacity: 0;
   transition: opacity 1.8s ease .6s;
 }
