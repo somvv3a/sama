@@ -202,11 +202,6 @@ function startFinale() {
   heartGlow.setAttribute("d", d);
   heartFill.setAttribute("d", d);
 
-  heartLine.style.strokeDasharray = "1000";
-  heartLine.style.strokeDashoffset = "1000";
-  heartGlow.style.strokeDasharray = "1000";
-  heartGlow.style.strokeDashoffset = "1000";
-
   constellation.classList.add("glow");
   setTimeout(() => lines.classList.add("draw"), 900);
 
