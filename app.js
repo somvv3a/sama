@@ -26,19 +26,16 @@ const STAR_SPOTS = [
   { x: 46, y: 33 }, { x: 52, y: 62 }
 ];
 
-/* شكل القلب: ١٠ نقط في مساحة مربعة من -١ لـ ١ */
-const HEART_SPOTS = [
-  { x: 0.00, y: -0.42 },
-  { x: 0.36, y: -0.92 },
-  { x: 0.74, y: -0.62 },
-  { x: 0.93, y: -0.05 },
-  { x: 0.62, y: 0.42 },
-  { x: 0.00, y: 0.94 },
-  { x: -0.62, y: 0.42 },
-  { x: -0.93, y: -0.05 },
-  { x: -0.74, y: -0.62 },
-  { x: -0.36, y: -0.92 }
-];
+/* شكل القلب: منحنى قلبي حقيقي (مش مضلع) */
+function heartPt(t) {
+  const s = Math.sin(t);
+  const x = 16 * s * s * s;
+  const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+  return { x: x / 16, y: -((y + 2.5) / 14.5) * 0.92 };
+}
+
+/* أماكن النجوم العشرة على القلب */
+const HEART_T = [0, 0.62, 1.15, 1.56, 2.16, Math.PI, -2.16, -1.56, -1.15, -0.62];
 
 const STAR_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="star-shape" d="M12 1.6l3.09 6.6 7.06.9-5.19 4.86 1.35 7.04L12 17.5l-6.31 3.5 1.35-7.04L1.85 9.1l7.06-.9z"/></svg>';
@@ -177,24 +174,28 @@ function startFinale() {
   reveal.classList.add("gone");
 
   const box = constellation.getBoundingClientRect();
-  const size = Math.min(box.width * 0.88, box.height * 0.94);
-  const kx = (size / box.width) * 50;
-  const ky = (size / box.height) * 50;
+  /* القلب بيقعد في النص العلوي، عشان الكلام تحت يبان معاه */
+  const S = Math.min(box.width * 0.42, box.height * 0.3);
+  const cy = box.height * 0.4;
+  const px = (p) => 50 + ((p.x * S) / box.width) * 100;
+  const py = (p) => ((cy + p.y * S) / box.height) * 100;
 
   const stars = [...constellation.querySelectorAll(".star")];
   stars.forEach((star, i) => {
-    const p = HEART_SPOTS[i];
-    star.style.transitionDelay = (i * 0.045).toFixed(3) + "s";
-    star.style.left = (50 + p.x * kx).toFixed(3) + "%";
-    star.style.top = (50 + p.y * ky).toFixed(3) + "%";
-    star.style.transform = "translate(-50%, -50%) scale(.82)";
+    const p = heartPt(HEART_T[i]);
+    star.style.transitionDelay = (i * 0.05).toFixed(3) + "s";
+    star.style.left = px(p).toFixed(3) + "%";
+    star.style.top = py(p).toFixed(3) + "%";
+    star.style.transform = "translate(-50%, -50%) scale(.8)";
   });
 
-  const pts = HEART_SPOTS.map((p) => ({
-    x: 50 + p.x * kx,
-    y: 50 + p.y * ky
-  }));
-  const d = smoothClosed(pts);
+  let d = "";
+  const N = 240;
+  for (let i = 0; i <= N; i++) {
+    const p = heartPt((i / N) * Math.PI * 2);
+    d += (i ? "L" : "M") + px(p).toFixed(2) + "," + py(p).toFixed(2);
+  }
+  d += "Z";
   heartLine.setAttribute("d", d);
   heartFill.setAttribute("d", d);
 
@@ -214,7 +215,7 @@ function startFinale() {
   }, 2100);
 }
 
-/* منحنى ناعم مقفول يعدّي على النقط */
+/* منحنى ناعم مقفول (مش مستخدم دلوقتي) */
 function smoothClosed(pts) {
   const n = pts.length;
   const at = (i) => pts[(i + n) % n];

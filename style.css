@@ -111,7 +111,7 @@ main { position: relative; z-index: 1; height: 100%; }
 /* ---------- المحادثة ---------- */
 .intro {
   justify-content: flex-end;
-  padding-bottom: 22vh;
+  padding-bottom: 17vh;
   gap: 22px;
   background: radial-gradient(72% 52% at 50% 52%, rgba(14, 6, 18, .5), rgba(14, 6, 18, .82));
 }
@@ -304,6 +304,7 @@ main { position: relative; z-index: 1; height: 100%; }
 
 /* ---------- النجوم ---------- */
 .field {
+  position: relative;
   justify-content: flex-start;
   padding-top: max(46px, calc(env(safe-area-inset-top) + 30px));
 }
@@ -344,7 +345,7 @@ main { position: relative; z-index: 1; height: 100%; }
 .constellation::after {
   content: "";
   position: absolute;
-  inset: 14% 10% 8%;
+  inset: 4% 8% 32%;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 166, 190, .16), rgba(255, 166, 190, 0) 72%);
   opacity: 0;
@@ -406,18 +407,20 @@ main { position: relative; z-index: 1; height: 100%; }
 }
 .star svg { display: block; width: 100%; height: 100%; }
 
+.star { border-radius: 50%; }
 .star .star-shape {
   fill: rgba(255, 244, 236, .56);
-  filter: drop-shadow(0 0 5px rgba(255, 214, 186, .38));
-  transition: fill .5s ease, filter .5s ease;
+  transition: fill .5s ease;
 }
 
 .star.found {
   animation: pop .6s cubic-bezier(.2, 1.5, .4, 1) both;
 }
-.star.found .star-shape {
-  fill: var(--champagne);
-  filter: drop-shadow(0 0 9px rgba(255, 206, 160, .9)) drop-shadow(0 0 22px rgba(255, 168, 190, .5));
+.star.found .star-shape { fill: var(--champagne); }
+.star.found {
+  box-shadow:
+    0 0 10px 1px rgba(255, 210, 168, .5),
+    0 0 24px 6px rgba(255, 168, 190, .26);
 }
 
 .star .spark {
@@ -442,10 +445,10 @@ main { position: relative; z-index: 1; height: 100%; }
   padding: 0 10px;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(1.1rem, 4.6vw, 1.3rem);
+  font-size: clamp(1.18rem, 5vw, 1.4rem);
   line-height: 1.95;
-  color: var(--cream);
-  text-shadow: 0 2px 20px rgba(255, 138, 170, .5);
+  color: #fffaf8;
+  text-shadow: 0 2px 22px rgba(255, 138, 170, .62);
   transition: opacity .55s ease;
 }
 .reveal.fade { animation: lineIn .8s cubic-bezier(.2, .9, .25, 1); }
@@ -454,10 +457,15 @@ main { position: relative; z-index: 1; height: 100%; }
 /* ---------- النهاية ---------- */
 .finale {
   display: none;
-  width: 100%;
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  width: auto;
   max-width: 440px;
+  margin: 0 auto;
   text-align: center;
-  padding: 0 4px max(34px, env(safe-area-inset-bottom));
+  padding: 0 4px max(30px, env(safe-area-inset-bottom));
 }
 .finale.show { display: block; }
 
