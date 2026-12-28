@@ -46,6 +46,7 @@ const screens = { intro: $("intro"), gate: $("gate"), field: $("field") };
 const constellation = $("constellation");
 const lines = $("lines");
 const heartLine = $("heartLine");
+const heartGlow = $("heartGlow");
 const heartFill = $("heartFill");
 const fieldHead = $("fieldHead");
 const reveal = $("reveal");
@@ -197,11 +198,14 @@ function startFinale() {
   }
   d += "Z";
   heartLine.setAttribute("d", d);
+  heartGlow.setAttribute("d", d);
   heartFill.setAttribute("d", d);
 
   const len = heartLine.getTotalLength();
   heartLine.style.strokeDasharray = len;
   heartLine.style.strokeDashoffset = len;
+  heartGlow.style.strokeDasharray = len;
+  heartGlow.style.strokeDashoffset = len;
 
   constellation.classList.add("glow");
   setTimeout(() => lines.classList.add("draw"), 900);
@@ -209,7 +213,6 @@ function startFinale() {
   setTimeout(() => {
     finale.classList.add("show");
     requestAnimationFrame(() => {
-      finale.scrollIntoView({ behavior: "smooth", block: "end" });
       finale.classList.add("play");
     });
   }, 2100);
@@ -240,7 +243,6 @@ function initButtons() {
   document.querySelectorAll(".js-yes").forEach((b) => {
     b.addEventListener("click", () => {
       finale.classList.add("done");
-      finale.scrollIntoView({ behavior: "smooth", block: "end" });
     });
   });
 }
